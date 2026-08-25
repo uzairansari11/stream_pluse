@@ -137,6 +137,20 @@ input, select, textarea {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Tooltip positioned to the bottom (for Navbar buttons at top of viewport) */
+[data-tooltip-pos="bottom"]::after,
+header [data-tooltip]::after {
+  bottom: auto;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+[data-tooltip-pos="bottom"]:hover::after,
+header [data-tooltip]:hover::after {
+  transform: translateX(-50%) translateY(0);
+}
+
 /* Tooltip positioned to the left (for table right-side buttons) */
 [data-tooltip-pos="left"]::after {
   bottom: auto;
@@ -149,4 +163,5 @@ input, select, textarea {
 [data-tooltip-pos="left"]:hover::after {
   transform: translateY(-50%) translateX(0);
 }
+
 

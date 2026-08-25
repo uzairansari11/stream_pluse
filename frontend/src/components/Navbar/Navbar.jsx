@@ -26,6 +26,7 @@ export const Navbar = memo(function Navbar({ onRefresh, refreshing, isConnected 
           onClick={onRefresh}
           disabled={refreshing}
           data-tooltip="Sync latest data"
+          data-tooltip-pos="bottom"
           aria-label="Sync latest video metrics"
         >
           <RefreshCw size={13} />
