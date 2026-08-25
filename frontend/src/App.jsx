@@ -79,7 +79,7 @@ export function App() {
 
         {/* Interactive Funnel & Leaderboard Visualization */}
         <ConversionVisualizer 
-          videos={availableVideos.length > 0 ? availableVideos : videos}
+          videos={videos}
           summary={summary}
           loading={initialLoading}
         />

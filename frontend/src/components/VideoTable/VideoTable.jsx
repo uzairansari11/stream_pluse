@@ -9,7 +9,6 @@ import {
   ShoppingBag, 
   Percent, 
   Search,
-  Plus,
   Video,
   AlertCircle,
   RefreshCw,
@@ -379,23 +378,23 @@ export const VideoTable = ({
 
                       {/* Actions */}
                       <td className={styles.tdActions}>
-                        <div className={styles.btnRow}>
+                        <div className={styles.actionBtnGroup}>
                           <button
-                            className={styles.btnPreview}
+                            className={styles.btnActionPreview}
                             onClick={() => onSelectVideo(v)}
-                            title="Watch video preview with shoppable card"
+                            title="Watch shoppable video preview"
                           >
                             <Play size={11} fill="currentColor" />
                             <span>Preview</span>
                           </button>
 
                           <button
-                            className={styles.btnCart}
-                            onClick={() => onQuickRowSimulate(v.id, 'add_to_cart')}
-                            title="Simulate +1 Add to Cart event"
+                            className={styles.btnActionCart}
+                            onClick={() => onQuickRowSimulate && onQuickRowSimulate(v.id, 'add_to_cart')}
+                            title={`Simulate +1 Add to Cart conversion on "${v.title}"`}
                           >
-                            <Plus size={11} />
-                            <span>Cart</span>
+                            <ShoppingBag size={11} />
+                            <span>+ Cart</span>
                           </button>
                         </div>
                       </td>

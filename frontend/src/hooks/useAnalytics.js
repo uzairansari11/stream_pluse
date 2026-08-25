@@ -7,6 +7,8 @@ import {
   postBatchEvents 
 } from '../api/client';
 
+import { useDebounce } from './useDebounce';
+
 // Helper to read search params from current window location
 const getInitialParams = () => {
   if (typeof window === 'undefined') {
@@ -44,7 +46,9 @@ export const useAnalytics = () => {
   const [tier, setTier] = useState(initialParams.tier);
   const [minViews, setMinViews] = useState(initialParams.minViews);
   const [searchInput, setSearchInput] = useState(initialParams.search);
-  const [debouncedSearch, setDebouncedSearch] = useState(initialParams.search);
+  
+  // Custom debouncing hook: 300ms delay to prevent rapid backend querying
+  const debouncedSearch = useDebounce(searchInput, 300);
   
   // Track initial mount vs background updates to eliminate table flashing
   const isInitialMountRef = useRef(true);
@@ -55,14 +59,6 @@ export const useAnalytics = () => {
 
   const [toast, setToast] = useState(null);
   const toastTimeoutRef = useRef(null);
-
-  // Debounce search input by 220ms to prevent rapid re-fetching on every letter
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setDebouncedSearch(searchInput);
-    }, 220);
-    return () => clearTimeout(timer);
-  }, [searchInput]);
 
   // Sync state to URL search parameters seamlessly
   useEffect(() => {
@@ -95,7 +91,6 @@ export const useAnalytics = () => {
       setTier(current.tier);
       setMinViews(current.minViews);
       setSearchInput(current.search);
-      setDebouncedSearch(current.search);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -210,7 +205,6 @@ export const useAnalytics = () => {
   // Reset all filters in one click
   const resetFilters = useCallback(() => {
     setSearchInput('');
-    setDebouncedSearch('');
     setTier('all');
     setMinViews(0);
     setSortBy('views');
