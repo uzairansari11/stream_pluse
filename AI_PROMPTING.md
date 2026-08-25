@@ -180,6 +180,21 @@ Every prompt was engineered with explicit architectural constraints, schema defi
     1. Verified that simulating traffic on a single video re-renders only relevant visual sub-trees.
     2. Tested production build: `npm run build --prefix frontend` compiled successfully with **0 errors and 0 warnings**.
 
+### Phase 13: 3-Tier Backend Service Architecture & Pagination Flex Layout Fix
+
+* **Tool Used**: Antigravity IDE (Gemini 3.7 Flash)
+* **The Context/Task**: Refactoring backend into a clean 3-tier architecture (`Routes` ➡️ `Controllers` ➡️ `Services` / `DB`) with cached prepared statements, and fixing vertical button stacking in the pagination bar.
+* **Exact Prompt Used**:
+  > *"Optimize properly structured backend code and fix pagination layout."*
+* **Outcome & Adjustments**:
+  * **Backend Service Layer**:
+    1. Built `AnalyticsService.js` for SQL aggregations, metrics computation, and video queries.
+    2. Built `EventsService.js` with cached `better-sqlite3` prepared statements (`checkVideoStmt`, `insertEventStmt`) and atomic transaction batching.
+    3. Refactored `analyticsController.js` and `eventsController.js` into lean, declarative request handlers.
+  * **Frontend Pagination Fix**:
+    1. Synchronized CSS Module selectors between `Pagination.jsx` and `Pagination.module.css`.
+    2. Added `white-space: nowrap` and `display: flex; align-items: center;` to `.buttonGroup` and `.navButton`, ensuring `Previous`, page numbers, and `Next` render on a single horizontal line.
+
 ---
 
 ## 🏆 Summary of Human-in-the-Loop Interventions
