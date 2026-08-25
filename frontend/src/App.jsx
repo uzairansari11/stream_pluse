@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAnalytics } from './hooks/useAnalytics';
 import { Navbar } from './components/Navbar/Navbar';
 import { MetricCards } from './components/MetricCards/MetricCards';
+import { ConversionVisualizer } from './components/ConversionVisualizer/ConversionVisualizer';
 import { TrafficSimulator } from './components/TrafficSimulator/TrafficSimulator';
 import { VideoTable } from './components/VideoTable/VideoTable';
 import { VideoModal } from './components/VideoModal/VideoModal';
@@ -74,6 +75,13 @@ export function App() {
         <MetricCards 
           summary={summary} 
           loading={initialLoading} 
+        />
+
+        {/* Interactive Funnel & Leaderboard Visualization */}
+        <ConversionVisualizer 
+          videos={availableVideos.length > 0 ? availableVideos : videos}
+          summary={summary}
+          loading={initialLoading}
         />
 
         {/* Live Webhook Traffic Simulator */}

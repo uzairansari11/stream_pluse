@@ -1,0 +1,402 @@
+.container {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--border-medium);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.35rem;
+}
+
+.cardTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.iconCircle {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-medium);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.cardTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.cardSubtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+.liveTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.5rem;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--status-emerald);
+}
+
+.liveDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--status-emerald);
+  box-shadow: 0 0 5px var(--status-emerald);
+}
+
+/* Funnel Visualization */
+.funnelList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  flex: 1;
+}
+
+.funnelStep {
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  transition: all var(--transition-fast);
+}
+
+.funnelStep:hover {
+  border-color: var(--border-medium);
+}
+
+.stepInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.55rem;
+}
+
+.stepLabelGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepNumber {
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #27272a;
+  color: #fafafa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepIcon {
+  color: var(--text-secondary);
+}
+
+.stepName {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.stepValueGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.stepValue {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.stepRate {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.stepHighlight {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--status-emerald);
+  background: rgba(34, 197, 94, 0.1);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.track {
+  width: 100%;
+  height: 6px;
+  background: #18181b;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.fillViews {
+  height: 100%;
+  background: #fafafa;
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.fillClicks {
+  height: 100%;
+  background: #a1a1aa;
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.fillConversions {
+  height: 100%;
+  background: var(--status-emerald);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  border-radius: var(--radius-pill);
+  transition: width 0.4s ease;
+}
+
+.funnelConnector {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-left: 1.5rem;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.connectorIcon {
+  color: var(--text-muted);
+}
+
+.funnelFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.footerStat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.footerLabel {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.footerValue {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.footerValueHighlight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--status-emerald);
+}
+
+/* Leaderboard Visualization */
+.toggleGroup {
+  display: flex;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.2rem;
+}
+
+.toggleBtn {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 4px;
+  color: var(--text-muted);
+  transition: all var(--transition-fast);
+}
+
+.toggleBtn:hover {
+  color: var(--text-primary);
+}
+
+.toggleBtnActive {
+  background: #ffffff;
+  color: #000000 !important;
+  font-weight: 600;
+}
+
+.chartContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  flex: 1;
+}
+
+.chartRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.chartMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chartRankGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 75%;
+}
+
+.rankBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.rankTop {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
+}
+
+.videoName {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metricVal {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
+  width: 100%;
+  height: 18px;
+  background: #121214;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: #27272a;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.4rem;
+  transition: width 0.4s ease;
+}
+
+.barFillTop {
+  background: linear-gradient(90deg, #3f3f46, #fafafa);
+}
+
+.topBadgeText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #000000;
+  letter-spacing: 0.02em;
+}
+
+.leaderboardFooter {
+  margin-top: 1.25rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.skeletonHeader {
+  height: 40px;
+  background: var(--bg-surface-elevated);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.skeletonBody {
+  height: 200px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
