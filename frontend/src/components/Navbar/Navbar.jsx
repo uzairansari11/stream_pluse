@@ -5,21 +5,9 @@ import styles from './Navbar.module.css';
 export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
   return (
     <header className={styles.header}>
-      {/* Brand Identity */}
+      {/* Clean Brand Identity - Pure Text */}
       <div className={styles.brand}>
-        <div className={styles.logoMark}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L22 19.5H2L12 2Z" fill="#ffffff" />
-          </svg>
-        </div>
-        
-        <div className={styles.brandMeta}>
-          <div className={styles.titleRow}>
-            <span className={styles.brandTitle}>StreamPulse</span>
-            <span className={styles.versionBadge}>PRO</span>
-          </div>
-          <p className={styles.brandSubtitle}>Shoppable Video Analytics & Conversion Platform</p>
-        </div>
+        <span className={styles.brandTitle}>StreamPulse</span>
       </div>
 
       {/* Right Action Controls */}
@@ -28,7 +16,7 @@ export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
         <div className={`${styles.statusIndicator} ${!isConnected ? styles.statusOffline : ''}`}>
           <span className={`${styles.statusDot} ${!isConnected ? styles.dotOffline : ''}`}></span>
           <span className={styles.statusText}>
-            {isConnected ? 'SQLite WAL Connected' : 'Server Offline'}
+            {isConnected ? 'Connected' : 'Offline'}
           </span>
         </div>
 
@@ -37,11 +25,10 @@ export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
           className={`${styles.refreshButton} ${refreshing ? styles.spinning : ''}`}
           onClick={onRefresh}
           disabled={refreshing}
-          title="Sync latest video metrics (⌘R)"
+          title="Sync latest video metrics"
         >
-          <RefreshCw size={12} />
+          <RefreshCw size={13} />
           <span>{refreshing ? 'Syncing...' : 'Sync Data'}</span>
-          <kbd className={styles.kbdShortcut}>⌘R</kbd>
         </button>
       </div>
     </header>
