@@ -1,0 +1,71 @@
+/* Vercel-Style Monochrome Toast */
+
+.toastContainer {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: #121212;
+  border: 1px solid #27272a;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+  z-index: 200;
+  max-width: 400px;
+  animation: slideUp 0.15s ease-out;
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+}
+
+.iconSuccess {
+  color: #ffffff;
+}
+
+.iconError {
+  color: #ef4444;
+}
+
+.iconInfo {
+  color: #a1a1aa;
+}
+
+.messageWrapper {
+  flex: 1;
+}
+
+.messageText {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ededed;
+  line-height: 1.35;
+}
+
+.closeBtn {
+  color: #71717a;
+  padding: 0.2rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.12s ease;
+}
+
+.closeBtn:hover {
+  color: #ffffff;
+  background: #1f1f1f;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,493 @@
+/* Vercel-Style Monochrome Responsive Video Modal */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1.5rem;
+  animation: fadeIn 0.15s ease-out;
+  overflow-y: auto;
+}
+
+.modalCard {
+  background: #0a0a0a;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  margin: auto;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.25rem;
+  background: #0e0e0e;
+  border-bottom: 1px solid #1f1f1f;
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.headerBadge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #71717a;
+  letter-spacing: 0.04em;
+}
+
+.videoTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.closeBtn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #171717;
+  border: 1px solid #27272a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #a1a1aa;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.closeBtn:hover {
+  background: #27272a;
+  color: #ffffff;
+  border-color: #3f3f46;
+}
+
+.playerWrapper {
+  position: relative;
+  width: 100%;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  max-height: 48vh;
+  overflow: hidden;
+}
+
+.videoPlayer {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+
+.videoLoaderOverlay {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #71717a;
+  z-index: 5;
+}
+
+.loaderText {
+  font-size: 0.78rem;
+  color: #71717a;
+}
+
+.videoErrorOverlay {
+  position: absolute;
+  inset: 0;
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  z-index: 5;
+}
+
+.errorIcon {
+  color: #ef4444;
+}
+
+.errorText {
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}
+
+.retryStreamBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  background: #171717;
+  border: 1px solid #27272a;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: all 0.12s ease;
+  margin-top: 0.25rem;
+}
+
+.retryStreamBtn:hover {
+  background: #222222;
+  border-color: #3f3f46;
+}
+
+.cartSpinner {
+  width: 11px;
+  height: 11px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.spinning {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Floating Shoppable Product Card Overlay */
+.productOverlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(12, 12, 12, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  padding: 0.6rem 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  z-index: 10;
+}
+
+.productOverlay:hover {
+  border-color: #52525b;
+}
+
+.productThumb {
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid #27272a;
+  background: #171717;
+}
+
+.productThumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.productMeta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  overflow: hidden;
+}
+
+.productName {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.productPrice {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #a1a1aa;
+}
+
+.cartBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0.75rem;
+  background: #ffffff;
+  color: #000000;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+
+.cartBtn:hover:not(:disabled) {
+  background: #e4e4e7;
+}
+
+.cartBtnSuccess {
+  background: #27272a !important;
+  color: #ffffff !important;
+  border: 1px solid #3f3f46;
+}
+
+.modalMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: #0d0d0d;
+  border-top: 1px solid #1f1f1f;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.metricLabel {
+  font-size: 0.68rem;
+  color: #71717a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.metricValue {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Related Shoppable Videos Carousel */
+.relatedSection {
+  padding: 0.75rem 1.25rem 0.85rem 1.25rem;
+  background: #080808;
+  border-top: 1px solid #171717;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.relatedHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.relatedHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.relatedIcon {
+  color: #ffffff;
+}
+
+.relatedTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #a1a1aa;
+}
+
+.relatedCount {
+  font-size: 0.68rem;
+  color: #71717a;
+}
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.carouselNavBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: #171717;
+  border: 1px solid #27272a;
+  color: #a1a1aa;
+  transition: all 0.12s ease;
+}
+
+.carouselNavBtn:hover {
+  background: #27272a;
+  color: #ffffff;
+  border-color: #3f3f46;
+}
+
+.relatedScrollWrapper {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: #27272a transparent;
+}
+
+.relatedScrollWrapper::-webkit-scrollbar {
+  height: 4px;
+}
+
+.relatedScrollWrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.relatedScrollWrapper::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 9999px;
+}
+
+.relatedScrollWrapper::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+.relatedTrack {
+  display: flex;
+  gap: 0.6rem;
+  width: max-content;
+}
+
+.relatedCard {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.65rem;
+  background: #121212;
+  border: 1px solid #222222;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 230px;
+  flex: 0 0 230px;
+  transition: all 0.12s ease;
+  user-select: none;
+}
+
+.relatedCard:hover {
+  background: #1a1a1a;
+  border-color: #3f3f46;
+  transform: translateY(-1px);
+}
+
+.relatedThumbWrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #171717;
+}
+
+.relatedThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.relatedPlayOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.relatedCard:hover .relatedPlayOverlay {
+  opacity: 1;
+}
+
+.relatedMeta {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  gap: 0.15rem;
+}
+
+.relatedVideoTitle {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #ededed;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.relatedProductPrice {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #71717a;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .modalMetrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .modalCard {
+    max-height: 94vh;
+  }
+  .productOverlay {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+  }
+}
