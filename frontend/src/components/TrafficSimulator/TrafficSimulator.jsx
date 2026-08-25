@@ -29,6 +29,7 @@ export const TrafficSimulator = memo(function TrafficSimulator({
 
   return (
     <div id="traffic-simulator" className={styles.container}>
+      {/* Top Header Row with Webhook Specs & Quick Action Buttons */}
       <div className={styles.headerRow}>
         <div className={styles.titleGroup}>
           <div className={styles.liveBadge}>
@@ -78,14 +79,16 @@ export const TrafficSimulator = memo(function TrafficSimulator({
 
       {/* Targeted Event Ingestion Form */}
       <form onSubmit={handleCustomSubmit} className={styles.customForm}>
-        <div className={styles.formGroup}>
-          <label className={styles.formLabel}>Target Video:</label>
+        {/* Target Video Selector */}
+        <div className={styles.inputGroup}>
+          <label className={styles.label}>Target Video</label>
           <select 
-            className={styles.videoSelect}
+            className={styles.select}
             value={selectedVideoId}
             onChange={(e) => setSelectedVideoId(e.target.value)}
+            aria-label="Target Video for Webhook"
           >
-            <option value="">Random Video</option>
+            <option value="">Random Video (Default)</option>
             {availableVideos.map((v) => (
               <option key={v.id} value={v.id}>
                 #{v.id} - {v.title}
@@ -94,8 +97,9 @@ export const TrafficSimulator = memo(function TrafficSimulator({
           </select>
         </div>
 
-        <div className={styles.formGroup}>
-          <label className={styles.formLabel}>Event Type:</label>
+        {/* Event Type Pills */}
+        <div className={styles.inputGroupPills}>
+          <label className={styles.label}>Event Action</label>
           <div className={styles.eventPills}>
             {[
               { id: 'view', label: 'View', icon: Eye },
@@ -118,6 +122,7 @@ export const TrafficSimulator = memo(function TrafficSimulator({
           </div>
         </div>
 
+        {/* Submit Button */}
         <button 
           type="submit" 
           className={styles.btnCustomSubmit}
