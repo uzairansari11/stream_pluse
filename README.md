@@ -57,6 +57,9 @@ shoppable-video-analytics/
 │   │   ├── db/
 │   │   │   ├── schema.sql           # Normalized DDL schema with indexes
 │   │   │   └── seed.js              # Realistic seed script (products, videos, 5500+ events)
+│   │   ├── services/
+│   │   │   ├── analyticsService.js  # SQL Aggregation, metrics & video queries
+│   │   │   └── eventsService.js     # Cached prepared statements & event transactions
 │   │   ├── controllers/
 │   │   │   ├── eventsController.js  # Event ingestion handler
 │   │   │   └── analyticsController.js # Aggregated metrics & summary queries
@@ -69,27 +72,31 @@ shoppable-video-analytics/
 │   │   └── server.js                # Express app entry point (port 5001)
 ├── frontend/
 │   ├── public/
+│   │   ├── videos/                  # 10 local 720p 60fps cinematic shoppable video streams
+│   │   ├── images/                  # High-definition thumbnail image assets
 │   │   └── index.html               # Semantic HTML template with typography
 │   └── src/
 │       ├── api/
 │       │   └── client.js            # API client service layer
 │       ├── components/
-│       │   ├── Navbar/              # Header & connection indicator
+│       │   ├── Navbar/              # Header, text brand & connection indicator
 │       │   ├── MetricCards/         # KPI Summary cards
+│       │   ├── ConversionVisualizer/# Shoppable Funnel & Video Leaderboard Visualizers
 │       │   ├── TrafficSimulator/    # Webhook simulation action bar
-│       │   ├── VideoTable/          # Paginated data table with calculated CR
-│       │   ├── VideoModal/          # Shoppable player preview with overlay
+│       │   ├── VideoTable/          # Paginated data table with calculated CR & tooltips
+│       │   ├── VideoModal/          # Shoppable player preview with related carousel
 │       │   ├── Pagination/          # Page & limit controls
 │       │   └── Toast/               # Real-time event notifications
 │       ├── hooks/
+│       │   ├── useDebounce.js       # Dedicated 300ms query debouncing hook
 │       │   └── useAnalytics.js      # Custom state & fetching hook
 │       ├── utils/
 │       │   └── formatters.js        # Number, currency, and percentage formatters
 │       ├── App.jsx                  # Main dashboard layout
 │       ├── App.module.css           # Layout CSS module
-│       ├── index.css                # Global design system tokens
+│       ├── index.css                # Global design system tokens & tooltip system
 │       └── index.js                 # React 18 DOM root
-├── AI_PROMPTING.md                  # Mandatory AI Prompt Engineering Log
+├── AI_PROMPTING.md                  # Mandatory AI Prompt Engineering Log (Phases 1-13)
 ├── package.json                     # Root workspace orchestrator
 └── README.md                        # Documentation & setup guide
 ```
