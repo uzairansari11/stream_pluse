@@ -376,25 +376,25 @@ export const VideoTable = ({
                         </div>
                       </td>
 
-                      {/* Actions */}
+                      {/* Actions - Icon Only with Tooltips */}
                       <td className={styles.tdActions}>
                         <div className={styles.actionBtnGroup}>
                           <button
-                            className={styles.btnActionPreview}
+                            className={styles.btnActionIcon}
                             onClick={() => onSelectVideo(v)}
-                            title="Watch shoppable video preview"
+                            title="Watch Shoppable Video Preview"
+                            aria-label="Preview video"
                           >
-                            <Play size={11} fill="currentColor" />
-                            <span>Preview</span>
+                            <Play size={13} fill="currentColor" />
                           </button>
 
                           <button
-                            className={styles.btnActionCart}
+                            className={styles.btnActionCartIcon}
                             onClick={() => onQuickRowSimulate && onQuickRowSimulate(v.id, 'add_to_cart')}
                             title={`Simulate +1 Add to Cart conversion on "${v.title}"`}
+                            aria-label="Simulate add to cart"
                           >
-                            <ShoppingBag size={11} />
-                            <span>+ Cart</span>
+                            <ShoppingBag size={13} />
                           </button>
                         </div>
                       </td>

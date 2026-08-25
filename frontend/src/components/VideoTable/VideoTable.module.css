@@ -520,7 +520,7 @@
 /* Action Buttons */
 .tdActions {
   text-align: right;
-  min-width: 185px;
+  min-width: 110px;
   padding-right: 1.5rem !important;
 }
 
@@ -531,48 +531,42 @@
   justify-content: flex-end;
 }
 
-.btnActionPreview {
+.btnActionIcon {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0 0.65rem;
-  height: 28px;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
-  font-size: 0.75rem;
-  font-weight: 500;
-  white-space: nowrap;
-  line-height: 1;
   transition: all var(--transition-fast);
 }
 
-.btnActionPreview:hover {
+.btnActionIcon:hover {
   background: var(--bg-surface-hover);
   border-color: var(--border-medium);
+  transform: scale(1.05);
 }
 
-.btnActionCart {
+.btnActionCartIcon {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0 0.65rem;
-  height: 28px;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
   background: #ffffff;
   border: 1px solid #ffffff;
   border-radius: var(--radius-sm);
   color: #000000;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-  line-height: 1;
   transition: all var(--transition-fast);
 }
 
-.btnActionCart:hover {
+.btnActionCartIcon:hover {
   background: #e4e4e7;
   border-color: #e4e4e7;
+  transform: scale(1.05);
 }
 
 /* Skeleton Rows */
