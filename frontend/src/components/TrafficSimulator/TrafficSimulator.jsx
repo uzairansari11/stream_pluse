@@ -2,9 +2,9 @@ import React, { useState, memo } from 'react';
 import { 
   Zap, 
   Send, 
-  Activity, 
+  Play, 
   Eye, 
-  MousePointer, 
+  MousePointerClick, 
   ShoppingBag,
   Terminal
 } from 'lucide-react';
@@ -50,42 +50,42 @@ export const TrafficSimulator = memo(function TrafficSimulator({
             className={styles.btnSimulate}
             onClick={() => onSimulate()}
             disabled={isSimulating}
-            data-tooltip="Fire 1 simulated webhook event"
+            data-tooltip="Simulate random storefront customer traffic"
           >
             {isSimulating ? (
               <span className={styles.spinner}></span>
             ) : (
-              <Activity size={13} />
+              <Play size={12} fill="currentColor" />
             )}
-            <span>Simulate Random Event</span>
+            <span>Simulate Traffic</span>
           </button>
 
           <button 
             className={styles.btnBurst}
             onClick={() => onSimulateBurst(10)}
             disabled={isSimulating}
-            data-tooltip="Fire 10 concurrent events"
+            data-tooltip="Simulate 10 concurrent customer events"
           >
             {isSimulating ? (
               <span className={styles.spinnerDark}></span>
             ) : (
-              <Zap size={13} />
+              <Zap size={12} fill="currentColor" />
             )}
-            <span>Burst (+10 Events)</span>
+            <span>Simulate Burst (+10)</span>
           </button>
         </div>
       </div>
 
       {/* Targeted Event Ingestion Form */}
       <form onSubmit={handleCustomSubmit} className={styles.customForm}>
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>1. Select Target Video to Receive Event</label>
+        <div className={styles.formGroup}>
+          <label className={styles.formLabel}>Target Video:</label>
           <select 
-            className={styles.select}
+            className={styles.videoSelect}
             value={selectedVideoId}
             onChange={(e) => setSelectedVideoId(e.target.value)}
           >
-            <option value="">Random Video (Default)</option>
+            <option value="">Random Video</option>
             {availableVideos.map((v) => (
               <option key={v.id} value={v.id}>
                 #{v.id} - {v.title}
@@ -94,12 +94,12 @@ export const TrafficSimulator = memo(function TrafficSimulator({
           </select>
         </div>
 
-        <div className={styles.inputGroup}>
-          <label className={styles.label}>2. Event Action</label>
+        <div className={styles.formGroup}>
+          <label className={styles.formLabel}>Event Type:</label>
           <div className={styles.eventPills}>
             {[
               { id: 'view', label: 'View', icon: Eye },
-              { id: 'click', label: 'Click', icon: MousePointer },
+              { id: 'click', label: 'Click', icon: MousePointerClick },
               { id: 'add_to_cart', label: 'Add to Cart', icon: ShoppingBag }
             ].map((type) => {
               const Icon = type.icon;
@@ -122,10 +122,10 @@ export const TrafficSimulator = memo(function TrafficSimulator({
           type="submit" 
           className={styles.btnCustomSubmit}
           disabled={isSimulating}
-          title="Dispatch event to backend"
+          data-tooltip="Dispatch selected event to POST /api/events"
         >
           <Send size={12} />
-          <span>Fire Webhook Event</span>
+          <span>Send Webhook</span>
         </button>
       </form>
     </div>
