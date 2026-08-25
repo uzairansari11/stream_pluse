@@ -520,14 +520,14 @@
 /* Action Buttons */
 .tdActions {
   text-align: right;
-  min-width: 175px;
+  min-width: 185px;
   padding-right: 1.5rem !important;
 }
 
 .actionBtnGroup {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   justify-content: flex-end;
 }
 
@@ -535,13 +535,16 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.32rem 0.65rem;
+  padding: 0 0.65rem;
+  height: 28px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 0.75rem;
   font-weight: 500;
+  white-space: nowrap;
+  line-height: 1;
   transition: all var(--transition-fast);
 }
 
@@ -553,37 +556,21 @@
 .btnActionCart {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.32rem 0.65rem;
+  gap: 0.35rem;
+  padding: 0 0.65rem;
+  height: 28px;
   background: #ffffff;
   border: 1px solid #ffffff;
   border-radius: var(--radius-sm);
   color: #000000;
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
+  line-height: 1;
   transition: all var(--transition-fast);
 }
 
 .btnActionCart:hover {
-  background: #e4e4e7;
-  border-color: #e4e4e7;
-}
-
-.btnCart {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.35rem 0.65rem;
-  background: #ffffff;
-  border: 1px solid #ffffff;
-  border-radius: var(--radius-sm);
-  color: #000000;
-  font-size: 0.75rem;
-  font-weight: 600;
-  transition: all var(--transition-fast);
-}
-
-.btnCart:hover {
   background: #e4e4e7;
   border-color: #e4e4e7;
 }

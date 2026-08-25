@@ -298,9 +298,22 @@ This log documents the AI prompts, engineering thought process, architectural ra
 * **Outcome & Adjustments**:
   * **Outcome**: Refactored `Navbar.jsx` and `Navbar.module.css` to render a clean, high-contrast text brand (`StreamPulse`) paired with connection status and sync button.
 
+## 23. Custom `useDebounce` Hook & Tooltipped Action Buttons
+
+* **Tool Used**: Antigravity IDE (Gemini 3.7 Flash)
+* **The Context/Task**: Adding a custom debouncing hook (`useDebounce`) to debounce search inputs before querying SQLite on the backend, and refining table actions with tooltipped icon buttons (`Preview` and `+ Cart`).
+* **Exact Prompt Used**:
+  > *"Improve this also searching make sure happening in backend and use debouncing hook in frontend. Why remove add to cart button, use icons with tooltips."*
+* **Outcome & Adjustments**:
+  * **Outcome**: Built `useDebounce.js` with a 300ms debounce interval, wired it to `GET /api/analytics/videos?search=...`, and added both `Preview` and `+ Cart` buttons with descriptive tooltip tags (`title="..."`).
+  * **Manual Adjustments**:
+    1. Ensured the search term is processed directly by the backend SQL query: `WHERE (v.title LIKE ? OR p.name LIKE ?)`.
+    2. Styled the action button group (`.actionBtnGroup`) with high-contrast icon buttons and hover feedback.
+    3. Verified 0 build errors and 0 warnings.
+
 ---
 
-## 23. Final Submission Checklist
+## 24. Final Submission Checklist
 
 - [x] Normalized SQL Database with `products`, `videos`, `engagement_events` tables
 - [x] RESTful API (`POST /api/events`, `GET /api/analytics/videos` with pagination & multi-filter aggregation)
@@ -308,6 +321,8 @@ This log documents the AI prompts, engineering thought process, architectural ra
 - [x] **Zero Tailwind CSS** constraint strictly enforced
 - [x] Conversion Rate column calculated on frontend (`Add to Carts / Views`)
 - [x] "Simulate Traffic" button firing webhook traffic and refreshing data
+- [x] **Custom `useDebounce` hook connected to backend SQL search**
+- [x] **Tooltipped Action Buttons (`Preview` & `+ Cart`) in Table Rows**
 - [x] **Interactive Conversion Funnel & Video Performance Leaderboard Visualizations**
 - [x] **Clean, Minimalist Monochrome UI with single font (`Inter`) & high-contrast tokens**
 - [x] **100% Product-Matched Cinematic Shoppable Video Streams (0ms local buffer)**
@@ -320,6 +335,7 @@ This log documents the AI prompts, engineering thought process, architectural ra
 - [x] Reusable custom UI components (`Button`, `Badge`, `Card`)
 - [x] Detailed `README.md` with setup instructions & video links
 - [x] Comprehensive `AI_PROMPTING.md` recording all interactions, prompts, tools, and adjustments
+
 
 
 
