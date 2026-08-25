@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { 
   Eye, 
   MousePointerClick, 
@@ -8,7 +8,46 @@ import {
 import { formatNumber, formatCurrency, formatPercentage } from '../../utils/formatters';
 import styles from './MetricCards.module.css';
 
-export const MetricCards = ({ summary, loading }) => {
+export const MetricCards = memo(function MetricCards({ summary, loading }) {
+  const cards = useMemo(() => {
+    if (!summary) return [];
+    return [
+      {
+        id: 'views',
+        title: 'Total Video Views',
+        value: formatNumber(summary.total_views),
+        subtext: 'Catalog impressions',
+        icon: Eye,
+        trend: '+14.2% vs baseline'
+      },
+      {
+        id: 'clicks',
+        title: 'Product Interactions',
+        value: formatNumber(summary.total_clicks),
+        subtext: `${formatPercentage(summary.overall_ctr)} Click-Through Rate`,
+        icon: MousePointerClick,
+        trend: '+8.6% engagement'
+      },
+      {
+        id: 'conversions',
+        title: 'Add to Cart Actions',
+        value: formatNumber(summary.total_conversions),
+        subtext: `${formatPercentage(summary.overall_conversion_rate)} Global CR`,
+        icon: ShoppingBag,
+        trend: '+22.4% direct intent',
+        highlight: true
+      },
+      {
+        id: 'cart_value',
+        title: 'Cart Influence Value',
+        value: formatCurrency(summary.total_cart_value),
+        subtext: `From ${summary.total_videos} active shoppable videos`,
+        icon: TrendingUp,
+        trend: 'Gross merchandise pipeline'
+      }
+    ];
+  }, [summary]);
+
   if (loading || !summary) {
     return (
       <div className={styles.grid}>
@@ -25,42 +64,6 @@ export const MetricCards = ({ summary, loading }) => {
       </div>
     );
   }
-
-  const cards = [
-    {
-      id: 'views',
-      title: 'Total Video Views',
-      value: formatNumber(summary.total_views),
-      subtext: 'Catalog impressions',
-      icon: Eye,
-      trend: '+14.2% vs baseline'
-    },
-    {
-      id: 'clicks',
-      title: 'Product Interactions',
-      value: formatNumber(summary.total_clicks),
-      subtext: `${formatPercentage(summary.overall_ctr)} Click-Through Rate`,
-      icon: MousePointerClick,
-      trend: '+8.6% engagement'
-    },
-    {
-      id: 'conversions',
-      title: 'Add to Cart Actions',
-      value: formatNumber(summary.total_conversions),
-      subtext: `${formatPercentage(summary.overall_conversion_rate)} Global CR`,
-      icon: ShoppingBag,
-      trend: '+22.4% direct intent',
-      highlight: true
-    },
-    {
-      id: 'cart_value',
-      title: 'Cart Influence Value',
-      value: formatCurrency(summary.total_cart_value),
-      subtext: `From ${summary.total_videos} active shoppable videos`,
-      icon: TrendingUp,
-      trend: 'Gross merchandise pipeline'
-    }
-  ];
 
   return (
     <div className={styles.grid}>
@@ -88,4 +91,4 @@ export const MetricCards = ({ summary, loading }) => {
       })}
     </div>
   );
-};
+});

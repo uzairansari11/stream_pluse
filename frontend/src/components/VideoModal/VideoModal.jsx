@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import { 
   X, 
   ShoppingBag, 
@@ -14,7 +14,7 @@ import {
 import { formatCurrency, formatNumber, formatPercentage } from '../../utils/formatters';
 import styles from './VideoModal.module.css';
 
-export const VideoModal = ({ video, allVideos = [], onSelectVideo, onClose, onIngestEvent }) => {
+export const VideoModal = memo(function VideoModal({ video, allVideos = [], onSelectVideo, onClose, onIngestEvent }) {
   const [addedSuccess, setAddedSuccess] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [videoLoading, setVideoLoading] = useState(true);
@@ -254,4 +254,4 @@ export const VideoModal = ({ video, allVideos = [], onSelectVideo, onClose, onIn
       </div>
     </div>
   );
-};
+});

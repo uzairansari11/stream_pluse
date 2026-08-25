@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { 
   Zap, 
   Send, 
@@ -10,12 +10,12 @@ import {
 } from 'lucide-react';
 import styles from './TrafficSimulator.module.css';
 
-export const TrafficSimulator = ({ 
+export const TrafficSimulator = memo(function TrafficSimulator({ 
   availableVideos = [], 
   onSimulate, 
   onSimulateBurst, 
   isSimulating 
-}) => {
+}) {
   const [selectedVideoId, setSelectedVideoId] = useState('');
   const [selectedEventType, setSelectedEventType] = useState('add_to_cart');
 
@@ -50,7 +50,7 @@ export const TrafficSimulator = ({
             className={styles.btnSimulate}
             onClick={() => onSimulate()}
             disabled={isSimulating}
-            title="Fire 1 random user event webhook"
+            data-tooltip="Fire 1 simulated webhook event"
           >
             {isSimulating ? (
               <span className={styles.spinner}></span>
@@ -64,7 +64,7 @@ export const TrafficSimulator = ({
             className={styles.btnBurst}
             onClick={() => onSimulateBurst(10)}
             disabled={isSimulating}
-            title="Fire 10 simultaneous user engagement webhooks"
+            data-tooltip="Fire 10 concurrent events"
           >
             {isSimulating ? (
               <span className={styles.spinnerDark}></span>
@@ -130,4 +130,4 @@ export const TrafficSimulator = ({
       </form>
     </div>
   );
-};
+});

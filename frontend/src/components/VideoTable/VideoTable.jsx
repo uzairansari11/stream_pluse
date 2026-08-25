@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, memo } from 'react';
 import { 
   Play, 
   ArrowUpDown, 
@@ -22,7 +22,7 @@ import {
 import { formatNumber, formatCurrency, formatPercentage } from '../../utils/formatters';
 import styles from './VideoTable.module.css';
 
-export const VideoTable = ({ 
+export const VideoTable = memo(function VideoTable({ 
   videos = [], 
   loading = false, 
   isFetching = false,
@@ -41,7 +41,7 @@ export const VideoTable = ({
   onResetFilters,
   onSelectVideo,
   onQuickRowSimulate
-}) => {
+}) {
   const [imageErrors, setImageErrors] = useState({});
 
   const handleImageError = (id) => {
@@ -376,13 +376,13 @@ export const VideoTable = ({
                         </div>
                       </td>
 
-                      {/* Actions - Icon Only with Tooltips */}
+                      {/* Actions - Icon Only with Rich Tooltips */}
                       <td className={styles.tdActions}>
                         <div className={styles.actionBtnGroup}>
                           <button
                             className={styles.btnActionIcon}
                             onClick={() => onSelectVideo(v)}
-                            title="Watch Shoppable Video Preview"
+                            data-tooltip="Preview Video"
                             aria-label="Preview video"
                           >
                             <Play size={13} fill="currentColor" />
@@ -391,7 +391,7 @@ export const VideoTable = ({
                           <button
                             className={styles.btnActionCartIcon}
                             onClick={() => onQuickRowSimulate && onQuickRowSimulate(v.id, 'add_to_cart')}
-                            title={`Simulate +1 Add to Cart conversion on "${v.title}"`}
+                            data-tooltip="+1 Add to Cart"
                             aria-label="Simulate add to cart"
                           >
                             <ShoppingBag size={13} />
@@ -408,4 +408,4 @@ export const VideoTable = ({
       )}
     </div>
   );
-};
+});

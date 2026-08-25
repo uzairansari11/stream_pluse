@@ -54,6 +54,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  white-space: nowrap;
 }
 
 .navButton {
@@ -67,6 +68,7 @@
   color: #ededed;
   font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   transition: all 0.12s ease;
 }
 
@@ -107,6 +109,7 @@
   background: #171717;
 }
 
+.pageBtnActive,
 .activePageBtn {
   background: #ffffff !important;
   color: #000000 !important;

@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { memo, useMemo } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './Pagination.module.css';
 
-export const Pagination = ({ pagination, onPageChange, onLimitChange }) => {
+export const Pagination = memo(function Pagination({ pagination, onPageChange, onLimitChange }) {
   const { page, limit, total_records, total_pages, has_next, has_prev } = pagination;
 
   const startRecord = total_records === 0 ? 0 : (page - 1) * limit + 1;
   const endRecord = Math.min(page * limit, total_records);
 
-  const getPageNumbers = () => {
+  const pageNumbers = useMemo(() => {
     const pages = [];
     for (let i = 1; i <= total_pages; i++) {
       if (
@@ -22,10 +22,11 @@ export const Pagination = ({ pagination, onPageChange, onLimitChange }) => {
       }
     }
     return pages;
-  };
+  }, [page, total_pages]);
 
   return (
     <div className={styles.paginationContainer}>
+      {/* Left: Records Info & Limit Selector */}
       <div className={styles.infoArea}>
         <span className={styles.recordsText}>
           Showing <strong>{startRecord}-{endRecord}</strong> of <strong>{total_records}</strong> videos
@@ -37,52 +38,57 @@ export const Pagination = ({ pagination, onPageChange, onLimitChange }) => {
             className={styles.limitSelect}
             value={limit}
             onChange={(e) => onLimitChange(parseInt(e.target.value, 10))}
+            aria-label="Records per page"
           >
             <option value={5}>5</option>
+            <option value={6}>6</option>
             <option value={10}>10</option>
             <option value={20}>20</option>
           </select>
         </div>
       </div>
 
+      {/* Right: Previous / Page Numbers / Next Button Group */}
       <div className={styles.buttonGroup}>
         <button
           className={styles.navButton}
           onClick={() => onPageChange(page - 1)}
           disabled={!has_prev}
-          aria-label="Previous Page"
+          title="Previous page"
+          aria-label="Previous page"
         >
-          <ChevronLeft size={16} />
-          <span>Prev</span>
+          <ChevronLeft size={13} />
+          <span>Previous</span>
         </button>
 
         <div className={styles.pageNumbers}>
-          {getPageNumbers().map((p, index) => {
-            if (p === '...') {
-              return <span key={`ellipsis-${index}`} className={styles.ellipsis}>...</span>;
-            }
-            return (
-              <button
-                key={p}
-                className={`${styles.pageBtn} ${p === page ? styles.activePageBtn : ''}`}
-                onClick={() => onPageChange(p)}
-              >
-                {p}
-              </button>
-            );
-          })}
+          {pageNumbers.map((pageNum, idx) => (
+            <React.Fragment key={idx}>
+              {pageNum === '...' ? (
+                <span className={styles.ellipsis}>...</span>
+              ) : (
+                <button
+                  className={`${styles.pageBtn} ${page === pageNum ? styles.pageBtnActive : ''}`}
+                  onClick={() => onPageChange(pageNum)}
+                >
+                  {pageNum}
+                </button>
+              )}
+            </React.Fragment>
+          ))}
         </div>
 
         <button
           className={styles.navButton}
           onClick={() => onPageChange(page + 1)}
           disabled={!has_next}
-          aria-label="Next Page"
+          title="Next page"
+          aria-label="Next page"
         >
           <span>Next</span>
-          <ChevronRight size={16} />
+          <ChevronRight size={13} />
         </button>
       </div>
     </div>
   );
-};
+});

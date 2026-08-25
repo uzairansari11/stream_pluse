@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { RefreshCw } from 'lucide-react';
 import styles from './Navbar.module.css';
 
-export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
+export const Navbar = memo(function Navbar({ onRefresh, refreshing, isConnected = true }) {
   return (
     <header className={styles.header}>
       {/* Clean Brand Identity - Pure Text */}
@@ -25,7 +25,8 @@ export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
           className={`${styles.refreshButton} ${refreshing ? styles.spinning : ''}`}
           onClick={onRefresh}
           disabled={refreshing}
-          title="Sync latest video metrics"
+          data-tooltip="Sync latest data"
+          aria-label="Sync latest video metrics"
         >
           <RefreshCw size={13} />
           <span>{refreshing ? 'Syncing...' : 'Sync Data'}</span>
@@ -33,4 +34,4 @@ export const Navbar = ({ onRefresh, refreshing, isConnected = true }) => {
       </div>
     </header>
   );
-};
+});

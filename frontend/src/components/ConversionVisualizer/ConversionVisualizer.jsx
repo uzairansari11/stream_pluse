@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo, memo } from 'react';
 import { 
   TrendingUp, 
   Eye, 
@@ -12,8 +12,56 @@ import {
 import { formatNumber, formatCurrency, formatPercentage } from '../../utils/formatters';
 import styles from './ConversionVisualizer.module.css';
 
-export const ConversionVisualizer = ({ videos = [], summary = {}, loading = false }) => {
+export const ConversionVisualizer = memo(function ConversionVisualizer({ 
+  videos = [], 
+  summary = {}, 
+  loading = false 
+}) {
   const [metricMode, setMetricMode] = useState('conversion_rate'); // 'conversion_rate' | 'views'
+
+  // Memoize funnel calculation metrics
+  const funnelMetrics = useMemo(() => {
+    const totalViews = Number(summary?.total_views || 0);
+    const totalClicks = Number(summary?.total_clicks || 0);
+    const totalConversions = Number(summary?.total_conversions || 0);
+    const totalValue = Number(summary?.total_cart_value || 0);
+
+    const ctr = totalViews > 0 ? (totalClicks / totalViews) : 0;
+    const cr = totalViews > 0 ? (totalConversions / totalViews) : 0;
+    const clickToCart = totalClicks > 0 ? (totalConversions / totalClicks) : 0;
+
+    return {
+      totalViews,
+      totalClicks,
+      totalConversions,
+      totalValue,
+      ctr,
+      cr,
+      clickToCart
+    };
+  }, [summary]);
+
+  // Memoize top video leaderboard rankings
+  const rankedVideos = useMemo(() => {
+    if (!videos || videos.length === 0) return [];
+    return [...videos]
+      .sort((a, b) => {
+        if (metricMode === 'conversion_rate') {
+          const crA = a.views > 0 ? a.add_to_carts / a.views : 0;
+          const crB = b.views > 0 ? b.add_to_carts / b.views : 0;
+          return crB - crA;
+        }
+        return b.views - a.views;
+      })
+      .slice(0, 5);
+  }, [videos, metricMode]);
+
+  const maxVal = useMemo(() => {
+    if (rankedVideos.length === 0) return 1;
+    return metricMode === 'conversion_rate'
+      ? Math.max(...rankedVideos.map(v => v.views > 0 ? v.add_to_carts / v.views : 0), 0.15)
+      : Math.max(...rankedVideos.map(v => v.views), 100);
+  }, [rankedVideos, metricMode]);
 
   if (loading) {
     return (
@@ -24,33 +72,7 @@ export const ConversionVisualizer = ({ videos = [], summary = {}, loading = fals
     );
   }
 
-  // Calculate funnel metrics
-  const totalViews = Number(summary?.total_views || 0);
-  const totalClicks = Number(summary?.total_clicks || 0);
-  const totalConversions = Number(summary?.total_conversions || 0);
-  const totalValue = Number(summary?.total_cart_value || 0);
-
-  const ctr = totalViews > 0 ? (totalClicks / totalViews) : 0;
-  const cr = totalViews > 0 ? (totalConversions / totalViews) : 0;
-  const clickToCart = totalClicks > 0 ? (totalConversions / totalClicks) : 0;
-
-  // Rank videos for chart
-  const rankedVideos = [...videos]
-    .sort((a, b) => {
-      if (metricMode === 'conversion_rate') {
-        const crA = a.views > 0 ? a.add_to_carts / a.views : 0;
-        const crB = b.views > 0 ? b.add_to_carts / b.views : 0;
-        return crB - crA;
-      }
-      return b.views - a.views;
-    })
-    .slice(0, 5);
-
-  const maxVal = rankedVideos.length > 0
-    ? (metricMode === 'conversion_rate'
-        ? Math.max(...rankedVideos.map(v => v.views > 0 ? v.add_to_carts / v.views : 0), 0.15)
-        : Math.max(...rankedVideos.map(v => v.views), 100))
-    : 1;
+  const { totalViews, totalClicks, totalConversions, totalValue, ctr, cr, clickToCart } = funnelMetrics;
 
   return (
     <div className={styles.container}>
@@ -245,4 +267,4 @@ export const ConversionVisualizer = ({ videos = [], summary = {}, loading = fals
       </div>
     </div>
   );
-};
+});
