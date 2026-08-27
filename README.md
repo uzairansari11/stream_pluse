@@ -10,9 +10,9 @@ Built with a normalized **SQLite (SQL)** database, **Node.js / Express REST API*
 
 > **Note for Evaluators**: Please find the required candidate video recordings and repository profiles below:
 
-* 🎥 **30-Second Candidate Pitch (YouTube)**: [Insert Your YouTube Pitch Link Here](https://www.youtube.com)
-* 🖥️ **Technical Walkthrough & Architecture Demo (Loom)**: [Insert Your Loom / Screen Recording Link Here](https://www.loom.com)
-* 🐙 **Public GitHub / Open-Source Contributions**: [https://github.com/your-username](https://github.com)
+* 🎥 **30-Second Candidate Pitch (YouTube)**: [Watch Uzair's 30-Second Candidate Pitch](https://youtu.be/CdtS0g9Pykw)
+* 🖥️ **Technical Walkthrough & Architecture Demo**: [Watch Uzair's Full-Stack Technical Walkthrough](https://drive.google.com/file/d/179R-rCHiD2mTi-prK6xQn0lRAmxXdwvm/view?usp=drive_link)
+* 🐙 **Public GitHub / Open-Source Contributions**: [https://github.com/uzairansari11](https://github.com/uzairansari11)
 
 ---
 

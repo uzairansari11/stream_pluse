@@ -10,10 +10,14 @@
   width: 100%;
   margin: 0 auto;
   padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
 }
 
 @media (max-width: 768px) {
   .mainContainer {
-    padding: 1rem;
+    padding: 1.25rem;
+    gap: 1.5rem;
   }
 }

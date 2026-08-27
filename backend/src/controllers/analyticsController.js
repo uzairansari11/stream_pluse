@@ -38,7 +38,7 @@ export const getVideoAnalytics = (req, res, next) => {
  * GET /api/analytics/summary
  * Returns global merchant metrics (Total Views, CTR, Conversions, Cart Value Influence)
  */
-export const getAnalyticsSummary = (req, res, next) => {
+export const getGlobalSummary = (req, res, next) => {
   try {
     const summary = AnalyticsService.getGlobalSummary();
     return res.json({
@@ -49,12 +49,13 @@ export const getAnalyticsSummary = (req, res, next) => {
     next(error);
   }
 };
+export const getAnalyticsSummary = getGlobalSummary;
 
 /**
  * GET /api/analytics/video-ids
  * Lightweight endpoint returning minimal list of available videos for selectors
  */
-export const getAvailableVideoIds = (req, res, next) => {
+export const getAvailableVideos = (req, res, next) => {
   try {
     const videos = AnalyticsService.getAvailableVideos();
     return res.json({
@@ -65,3 +66,5 @@ export const getAvailableVideoIds = (req, res, next) => {
     next(error);
   }
 };
+export const getAvailableVideoIds = getAvailableVideos;
+
