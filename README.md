@@ -97,7 +97,6 @@ shoppable-video-analytics/
 │       ├── index.css                # Global design system tokens & tooltip system
 │       └── index.js                 # React 18 DOM root
 ├── AI_PROMPTING.md                  # Mandatory AI Prompt Engineering Log (Phases 1-13)
-├── package.json                     # Root workspace orchestrator
 └── README.md                        # Documentation & setup guide
 ```
 
@@ -146,43 +145,33 @@ CREATE INDEX idx_events_type_video ON engagement_events(video_id, event_type);
 
 ---
 
-### Step 1: Install Dependencies
-Run from the root directory to install dependencies for both the backend and frontend:
+### Step 1: Install Dependencies & Setup Backend
 
 ```bash
-# Install backend & frontend dependencies
-npm run install:all
-```
+# 1. Navigate to backend directory and install dependencies
+cd backend
+npm install
 
-*(Alternatively, run `npm install` inside `/backend` and `npm install` inside `/frontend`)*
-
----
-
-### Step 2: Seed the Database
-Seed the SQLite database with realistic e-commerce products, shoppable videos, and 5,500+ initial engagement events:
-
-```bash
+# 2. Seed the SQLite database with products, shoppable videos, and 5,500+ events
 npm run seed
-```
 
----
-
-### Step 3: Start the Application
-
-You can run both the backend server and frontend development server concurrently with a single command:
-
-```bash
+# 3. Start the Backend API server (runs on http://localhost:5001)
 npm run dev
 ```
 
-Or run them individually:
+---
+
+### Step 2: Install Dependencies & Start Frontend
+
+In a separate terminal window:
 
 ```bash
-# Terminal 1: Backend Server (starts on http://localhost:5001)
-npm run server
+# 1. Navigate to frontend directory and install dependencies
+cd frontend
+npm install
 
-# Terminal 2: Frontend Client (starts on http://localhost:3000)
-npm run client
+# 2. Start the React development server (runs on http://localhost:3000)
+npm start
 ```
 
 * 🌐 **Frontend Dashboard**: Open [http://localhost:3000](http://localhost:3000)
